@@ -1,0 +1,170 @@
+/* ============================================================
+   COMMON — Faridpur-1 Portal
+   Full-screen • Animated • Modern Scrollbar • Consistent Type
+   ============================================================ */
+
+/* ========== BASE ========== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;font-size:15px}
+body{font-family:'Hind Siliguri',sans-serif;color:#1e293b;background:#f8fafb;overflow-x:hidden;font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+
+/* ========== TYPOGRAPHY SCALE ========== */
+h1{font-size:28px;line-height:1.3}
+h2{font-size:22px;line-height:1.3}
+h3{font-size:18px;line-height:1.4}
+h4{font-size:16px;line-height:1.4}
+p{font-size:15px;line-height:1.65}
+small,.text-sm{font-size:13px;line-height:1.5}
+.text-xs{font-size:12px;line-height:1.45}
+.text-meta{font-size:11px;line-height:1.4}
+
+/* ========== FULL-SCREEN LAYOUT ========== */
+.wrap{width:100%;max-width:none;margin:0 auto;overflow-x:hidden;background:#fff}
+
+/* ========== SPACING RESET — uniform vertical rhythm ========== */
+.body{margin:0}
+.main{display:flex;flex-direction:column;gap:1.5rem}
+.side{display:flex;flex-direction:column;gap:1.2rem}
+
+/* ========== NORMALIZE INLINE STYLES — override inconsistent HTML ========== */
+/* font-size normalization — body text */
+*[style*="font-size:11px"]:not(.hstat-label):not([class*="ticker"]):not(.bt):not(.hnav):not(.cal-head):not(.cal-date):not(.cal-month){color:inherit}
+/* font-weight consistency */
+*[style*="(600),serif" b]{font-weight:inherit}
+/* line-height normalization */
+*[style*="line-height:1"],
+*[style*="line-height:1.0"],
+*[style*="line-height:1.4"],
+*[style*="line-height:1.5"]{line-height:1.65}
+
+/* ========== CUSTOM SCROLLBAR — Beautiful ========== */
+html{scrollbar-width:thin;scrollbar-color:#94a3b8 #f1f5f9}
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{
+  background:linear-gradient(180deg,#f8fafc,#e2e8f0);
+  border-radius:8px;border:1px solid #e2e8f0
+}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#cbd5e1,#94a3b8);
+  border-radius:8px;border:3px solid transparent;box-shadow:inset 0 1px 2px rgba(0,0,0,0.04)
+}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#94a3b8,#64748b)}
+::-webkit-scrollbar-thumb:active{background:linear-gradient(180deg,#94a3b8,#475569)}
+::-webkit-scrollbar-corner{background:transparent}
+
+/* ========== PAGE ENTRANCE ANIMATION ========== */
+.wrap{animation:pageIn .5s ease-out both}
+@keyframes pageIn{
+  0%{opacity:0;transform:translateY(12px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+.hero{animation:heroIn .4s ease-out both}
+@keyframes heroIn{0%{opacity:0;clip-path:inset(0 0 6% 0)}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+.ticker{animation:slideInDown .5s .1s ease-out both}
+@keyframes slideInDown{0%{opacity:0;transform:translateY(-16px)}100%{opacity:1;transform:translateY(0)}}
+
+/* ========== HERO TOP NAV ========== */
+.hero-top{padding:1rem 2.5rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;gap:12px}
+.hero-brand{display:flex;align-items:center;gap:14px}
+.hero-brand .flag{width:44px;height:28px;background:#006a4e;border-radius:4px;position:relative;overflow:hidden;flex-shrink:0}
+.hero-brand .flag::before{content:'';position:absolute;left:50%;top:42%;transform:translate(-28%,-42%);width:16px;height:16px;background:#f42a41;border-radius:50%}
+.hero-title{font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:#fff;line-height:1.25}
+.hero-sub{font-size:11.5px;color:rgba(255,255,255,0.55);margin-top:3px}
+.hero-nav{display:flex;gap:6px;flex-wrap:wrap}
+.hnav{font-size:12px;color:rgba(255,255,255,0.65);padding:5px 14px;border-radius:24px;border:1px solid rgba(255,255,255,0.12);cursor:pointer;transition:all .25s;white-space:nowrap;text-decoration:none}
+.hnav:hover{background:rgba(255,255,255,0.1);color:#fff;transform:translateY(-1px)}
+
+/* ========== STATS BAR ========== */
+.hero-stats{display:flex;border-top:1px solid rgba(255,255,255,0.1)}
+.hstat{flex:1;text-align:center;padding:14px 4px;border-right:1px solid rgba(255,255,255,0.06);position:relative;overflow:hidden;transition:background .2s}
+.hstat:hover{background:rgba(255,255,255,0.04)}
+.hstat::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;transition:width .3s ease}
+.hstat:hover::after{width:100%}
+.hstat:last-child{border-right:none}
+.hstat-num{font-family:'Noto Serif Bengali',serif;font-weight:700;font-size:22px;transition:transform .2s;position:relative;z-index:1}
+.hstat:hover .hstat-num{transform:scale(1.06)}
+.hstat-label{font-size:11.5px;color:rgba(255,255,255,0.5);margin-top:4px;position:relative;z-index:1}
+
+/* ========== TICKER ========== */
+.ticker{padding:10px 2.5rem;display:flex;align-items:center;gap:12px;overflow:hidden}
+.ticker-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:5px;white-space:nowrap;position:relative;z-index:2;box-shadow:0 1px 4px rgba(0,0,0,0.15)}
+.ticker-inner{flex:1;overflow:hidden}
+.ticker-scroll{white-space:nowrap;font-size:13px;animation:scroll 40s linear infinite;display:inline-block;border-radius:2px}
+.ticker-scroll:hover{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+
+/* ========== BODY 2-COL ========== */
+.body{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.main{padding:2rem 2.5rem;min-width:0}
+.side{padding:1.5rem 1.5rem;min-width:0}
+
+/* ========== SECTION HEADERS ========== */
+.sec-head{font-family:'Noto Serif Bengali',serif;font-size:16px;font-weight:600;color:#0f172a;margin-bottom:1rem;padding-bottom:10px;border-bottom:2px solid;display:flex;align-items:center;justify-content:space-between;position:relative}
+.sec-head::after{content:'';position:absolute;bottom:-2px;left:0;width:36px;height:2px;border-radius:2px}
+.sec-more{font-size:12.5px;font-weight:400;cursor:pointer;font-family:'Hind Siliguri',sans-serif;text-decoration:none;transition:all .2s}
+.sec-more:hover{transform:translateX(4px);letter-spacing:.5px}
+
+/* ========== SEARCH BOX ========== */
+.search-box{position:relative;margin-bottom:1.25rem}
+.search-input{width:100%;padding:11px 16px 11px 42px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;background:#fff;transition:all .25s;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.search-input:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,0.08)}
+.search-input::placeholder{color:#94a3b8}
+.search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px;color:#94a3b8;pointer-events:none}
+
+/* ========== TABS ========== */
+.tab-row{display:flex;gap:6px;margin-bottom:1.25rem;flex-wrap:wrap}
+.tab{font-size:12.5px;padding:6px 14px;border-radius:24px;border:2px solid #e2e8f0;background:#fff;color:#64748b;cursor:pointer;transition:all .2s;white-space:nowrap;font-family:'Hind Siliguri',sans-serif}
+.tab:hover{border-color:#cbd5e1;color:#334155}
+.tab.on{color:#fff;border-color:currentColor;transform:translateY(-1px)}
+
+/* ========== CARD REVEAL ========== */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .45s ease-out,transform .45s ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ========== BOTTOM LINKS ========== */
+.bottom-links{background:linear-gradient(135deg,#f8fafb,#f1f5f9);padding:1.5rem 2.5rem;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.blink-card{border-radius:12px;padding:18px;cursor:pointer;transition:all .25s;background:#fff;border:1px solid #e8e8f0}
+.blink-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.07)}
+.blink-icon{font-size:26px;margin-bottom:10px}
+.blink-title{font-size:14px;font-weight:600;color:#0f172a}
+.blink-sub{font-size:12px;color:#64748b;margin-top:4px}
+
+/* ========== FOOTER ========== */
+.footer{padding:1.5rem 2.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-txt{font-size:12px;color:rgba(255,255,255,0.5)}
+.footer-links{display:flex;gap:14px}
+.footer-link{font-size:12px;color:rgba(255,255,255,0.55);cursor:pointer;text-decoration:none;transition:all .2s;padding:4px 10px;border-radius:16px}
+.footer-link:hover{color:#fff;background:rgba(255,255,255,0.1)}
+
+/* ========== SCROLL-TO-TOP ========== */
+
+.scroll-top-btn{
+  position:fixed;bottom:2.5rem;right:2.5rem;width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,#818cf8,#6366f1);color:#fff;border:none;cursor:pointer;
+  display:none;align-items:center;justify-content:center;font-size:18px;z-index:999;
+  box-shadow:0 4px 16px rgba(99,102,241,0.3);transition:all .3s cubic-bezier(.4,0,.2,1)
+}
+.scroll-top-btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 8px 24px rgba(99,102,241,0.45)}
+@keyframes pulseGlow{0%{box-shadow:0 0 0 0 rgba(99,102,241,0.25)}70%{box-shadow:0 0 0 12px rgba(99,102,241,0)}100%{box-shadow:0 0 0 0 rgba(99,102,241,0)}}
+.scroll-top-btn{animation:pulseGlow 2s ease-out infinite}
+
+/* ========== RESPONSIVE ========== */
+@media(max-width:768px){
+  .body{grid-template-columns:1fr}
+  .hero-top{padding:.75rem 1rem}
+  .hero-title{font-size:15px}
+  .hnav{font-size:11px;padding:4px 8px}
+  .hero-stats{flex-wrap:wrap}
+  .hstat{flex:none;width:25%}
+  .ticker{padding:.6rem 1rem}
+  .main{padding:1rem}
+  .side{padding:1rem}
+  .bottom-links{grid-template-columns:1fr 1fr;padding:1rem}
+  .footer{padding:1rem;flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .bottom-links{grid-template-columns:1fr}
+  .hstat{width:33.33%}
+  .hero-nav{gap:4px}
+  .hnav{font-size:10.5px;padding:4px 7px}
+}
