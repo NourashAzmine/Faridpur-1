@@ -5,7 +5,7 @@
 .hero-top{background:rgba(22,101,52,0.95);backdrop-filter:blur(8px)}
 .hero-title{color:#f0fdf4}
 .hero-sub{color:rgba(220,252,231,0.5)}
-.hnav{color:rgba(220,252,231,0.6);border-color:rgba(255,255,255,0.1)}
+.hnav{color:rgba(220,252,231,0.6);border-color:rgba(255,255,255,0.1);padding: 6px 14px; border-radius: 6px;  transition: all 0.3s ease;  text-decoration: none;font-size: 13.5px;}
 .hnav:hover{background:rgba(255,255,255,0.12);color:#4ade80}
 .hstat::after{background:linear-gradient(90deg,#4ade80,#fbbf24)}
 .hstat-num{color:#86efac}
